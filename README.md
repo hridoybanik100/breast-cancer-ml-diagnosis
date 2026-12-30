@@ -1,26 +1,55 @@
-Data
+# Breast Cancer Diagnosis with Machine Learning (KNN)
 
-Breast Cancer Wisconsin (Diagnostic) dataset, UCI Machine Learning Repository. 569 tumor samples, labelled benign (B) or malignant (M).
+This is my K-nearest neighbors (KNN) assignment from the Ostad Data Science course (2023). The model predicts whether a breast tumor is benign or malignant based on cell measurements.
 
-Breast_Cancer_Diagnostic.csv: full dataset (used in KNN_assignment_breast_cancer.ipynb)
-Breast_Cancer_Diagnostic2.csv: the same samples with only the 10 mean measurements (used in Class_demo_SVM_vs_KNN.ipynb)
-Notebooks
+The repo also has the teacher's class demo, which compared KNN with a support vector machine (SVM) on the same data. I kept it here because it shaped what I learned. It is clearly labelled as the teacher's work.
 
-KNN_assignment_breast_cancer.ipynb (my assignment)
+## The data
 
-The teacher provided the file and questions. I wrote the code to answer each one.
-Kept the 10 mean measurements, checked for missing values, and scaled the features with StandardScaler
-Trained a k-nearest neighbors model (k=1), tested on 33% of the data
-Accuracy 93%. The confusion matrix showed 6 of 67 malignant tumors predicted as benign
+- **Source:** [Breast Cancer Wisconsin (Diagnostic)](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic), UCI Machine Learning Repository
+- **Size:** 569 tumor samples, each labelled benign (B) or malignant (M)
 
-Class_demo_SVM_vs_KNN.ipynb (class demonstration by the teacher)
+| File | What it is | Used in |
+|---|---|---|
+| `Breast_Cancer_Diagnostic.csv` | The full dataset | My KNN assignment |
+| `Breast_Cancer_Diagnostic2.csv` | The same samples with only the 10 mean measurements | The teacher's demo |
 
-Shown in the next class to compare models on the same data
-Linear SVM: 95.9% accuracy. KNN (k=7) on the same 171 test samples: 91.8%
-What I learned
+## Notebooks
 
-Accuracy alone is not enough in diagnosis. The type of error matters, because a missed malignant tumor is far more serious than a false alarm. Models must be tested on the same data to compare them fairly.
+### 1. `KNN_assignment_breast_cancer.ipynb` (my assignment)
 
-Tools
+The teacher provided the data file and the questions. I wrote the code to answer each one.
 
-Python, pandas, NumPy, scikit-learn, Jupyter
+**What I did**
+1. Kept the 10 mean measurements and checked for missing values
+2. Scaled the features with `StandardScaler`, because KNN works with distances
+3. Split the data, keeping 33% (188 samples) for testing
+4. Trained a KNN model with k = 1 and tested it
+
+**Result: 93% accuracy**
+
+| | Predicted benign | Predicted malignant |
+|---|---|---|
+| **Actually benign (121)** | 114 | 7 |
+| **Actually malignant (67)** | 6 | 61 |
+
+The model missed 6 of the 67 malignant tumors, calling them benign.
+
+### 2. `Class_demo_SVM_vs_KNN.ipynb` (the teacher's class demo)
+
+The teacher showed this in the next class to compare two models on the same 171 test samples.
+
+| Model | Accuracy |
+|---|---|
+| Linear SVM | 95.9% |
+| KNN (k = 7) | 91.8% |
+
+## What I learned
+
+- **Accuracy alone is not enough in diagnosis.** The type of mistake matters. A missed malignant tumor is far more serious than a false alarm, so the confusion matrix tells you more than one accuracy number.
+- **Compare models on the same test data.My 93% and the demo's 91.8% for KNN came from different splits and settings, so you can't compare them directly.
+- **Scaling matters for distance-based models** like KNN.
+
+## Tools
+
+Python, pandas, NumPy, scikit-learn, Matplotlib, Seaborn, Jupyter
