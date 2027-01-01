@@ -47,8 +47,10 @@ The teacher showed this in the next class to compare two models on the same 171 
 ## What I learned
 
 - **Accuracy alone is not enough in diagnosis.** The type of mistake matters. A missed malignant tumor is far more serious than a false alarm, so the confusion matrix tells you more than one accuracy number.
-- **Compare models on the same test data.My 93% and the demo's 91.8% for KNN came from different splits and settings, so you can't compare them directly.
-- **Scaling matters for distance-based models** like KNN.
+
+- **Compare models on the same test data.** My 93% and the demo's 91.8% for KNN came from different splits and settings, so you can't compare them directly.
+
+- **Scaling matters** for distance-based models like KNN.
 
 ## Tools
 
